@@ -13,16 +13,16 @@ SQLITE_YEAR    = 2024
 SQLITE_DIR     = 3rdparty/header-only/sqlite3
 SQLITE_URL     = https://www.sqlite.org/$(SQLITE_YEAR)/sqlite-amalgamation-$(SQLITE_VERSION).zip
 
+all: $(TARGET)
+
+$(TARGET): $(SQLITE_DIR)/sqlite3.c $(SRC)
+	$(CC) $(CFLAGS) $(SRC) -o $(TARGET) $(LIBS)
+
 $(SQLITE_DIR)/sqlite3.c:
 	mkdir -p $(SQLITE_DIR)
 	curl -L $(SQLITE_URL) -o /tmp/sqlite-amalgamation.zip
 	unzip -j /tmp/sqlite-amalgamation.zip '*/sqlite3.c' '*/sqlite3.h' -d $(SQLITE_DIR)
 	rm /tmp/sqlite-amalgamation.zip
-
-all: $(TARGET)
-
-$(TARGET): $(SQLITE_DIR)/sqlite3.c $(SRC)
-	$(CC) $(CFLAGS) $(SRC) -o $(TARGET) $(LIBS)
 
 clean:
 	rm -f $(TARGET)
