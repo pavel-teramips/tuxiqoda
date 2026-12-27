@@ -26,8 +26,9 @@ $(SQLITE_DIR)/sqlite3.o: $(SQLITE_DIR)/sqlite3.c
 $(SQLITE_DIR)/sqlite3.c:
 	mkdir -p $(SQLITE_DIR)
 	curl -L $(SQLITE_URL) -o /tmp/sqlite-amalgamation.zip
-	unzip -j /tmp/sqlite-amalgamation.zip '*/sqlite3.c' '*/sqlite3.h' -d $(SQLITE_DIR)
-	rm /tmp/sqlite-amalgamation.zip
+	python3 -m zipfile -e /tmp/sqlite-amalgamation.zip /tmp/sqlite-amalgamation
+	mv /tmp/sqlite-amalgamation/*/sqlite3.h /tmp/sqlite-amalgamation/*/sqlite3.c $(SQLITE_DIR)
+	rm -r /tmp/sqlite-amalgamation.zip /tmp/sqlite-amalgamation
 
 clean:
 	rm -f $(TARGET) $(SQLITE_DIR)/sqlite3.o
